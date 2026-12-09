@@ -1,0 +1,2344 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#061712">
+<title>BLUE LOCK | Proyecto Egoísta</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #030a0a;
+  --panel: #091817;
+  --panel2: #0d2220;
+  --green: #45ff9b;
+  --green2: #00d879;
+  --blue: #26bfff;
+  --blue2: #1769e8;
+  --cyan: #68faff;
+  --white: #edfff7;
+  --muted: #8ba9a0;
+  --line: rgba(83,255,177,.17);
+  --danger: #ff526e;
+  --gold: #ffdf70;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: 'Rajdhani', sans-serif;
+  overflow-x: hidden;
+  cursor: default;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 15% 10%, rgba(0,220,120,.12), transparent 35%),
+    radial-gradient(ellipse at 90% 30%, rgba(20,130,255,.12), transparent 35%),
+    radial-gradient(ellipse at 50% 100%, rgba(0,255,150,.06), transparent 40%);
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  opacity: .12;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E");
+}
+
+a { color: inherit; text-decoration: none; }
+button, select, input { font: inherit; }
+
+::selection {
+  background: var(--green);
+  color: #00140b;
+}
+
+#particles {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 12px var(--green);
+  animation: floatParticle linear infinite;
+  opacity: .6;
+}
+
+@keyframes floatParticle {
+  from { transform: translateY(105vh) translateX(0); opacity: 0; }
+  10% { opacity: .7; }
+  90% { opacity: .5; }
+  to { transform: translateY(-10vh) translateX(60px); opacity: 0; }
+}
+
+@keyframes pulse {
+  0%,100% { opacity: .7; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.08); }
+}
+
+@keyframes glow {
+  0%,100% { box-shadow: 0 0 10px rgba(69,255,155,.1); }
+  50% { box-shadow: 0 0 30px rgba(69,255,155,.25); }
+}
+
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(35px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scan {
+  from { top: -100%; }
+  to { top: 120%; }
+}
+
+@keyframes rotate {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes entrance {
+  0% { opacity: 0; transform: scale(1.08); filter: blur(10px); }
+  100% { opacity: 1; transform: scale(1); filter: blur(0); }
+}
+
+@keyframes blink {
+  0%,100% { opacity: 1; }
+  50% { opacity: .25; }
+}
+
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 76px;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 7%;
+  background: rgba(3,10,10,.84);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--line);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: Orbitron, sans-serif;
+  font-weight: 900;
+  letter-spacing: 2px;
+  font-size: 14px;
+}
+
+.logo-symbol {
+  width: 37px;
+  height: 37px;
+  border: 2px solid var(--green);
+  color: var(--green);
+  display: grid;
+  place-items: center;
+  transform: rotate(45deg);
+  box-shadow: 0 0 18px rgba(69,255,155,.25);
+}
+
+.logo-symbol span { transform: rotate(-45deg); }
+
+.logo small {
+  display: block;
+  color: var(--green);
+  font-size: 8px;
+  letter-spacing: 3px;
+  margin-top: 3px;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+nav a {
+  font-family: Orbitron, sans-serif;
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: #c0d9ce;
+  transition: .3s;
+}
+
+nav a:hover { color: var(--green); text-shadow: 0 0 12px var(--green); }
+
+.menu-toggle {
+  display: none;
+  border: 1px solid var(--line);
+  color: var(--green);
+  background: transparent;
+  padding: 8px 12px;
+  font-size: 20px;
+}
+
+.hero {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 130px 9% 90px;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "EGO";
+  position: absolute;
+  right: -4%;
+  top: 12%;
+  font-family: Orbitron, sans-serif;
+  font-size: clamp(180px, 33vw, 510px);
+  font-weight: 900;
+  color: rgba(50,255,157,.025);
+  line-height: 1;
+  pointer-events: none;
+}
+
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  opacity: .13;
+  background-image:
+    linear-gradient(rgba(69,255,155,.16) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(69,255,155,.16) 1px, transparent 1px);
+  background-size: 55px 55px;
+  mask-image: linear-gradient(to bottom, black, transparent 90%);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 850px;
+  animation: entrance 1.2s ease both;
+}
+
+.overline {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: Orbitron, sans-serif;
+  color: var(--green);
+  font-size: 10px;
+  letter-spacing: 4px;
+  margin-bottom: 25px;
+}
+
+.overline::before {
+  content: "";
+  height: 2px;
+  width: 45px;
+  background: var(--green);
+  box-shadow: 0 0 10px var(--green);
+}
+
+.hero h1 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: clamp(65px, 11vw, 145px);
+  line-height: .79;
+  letter-spacing: -3px;
+  text-transform: uppercase;
+}
+
+.hero h1 .blue {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--blue);
+  text-shadow: 0 0 35px rgba(38,191,255,.2);
+}
+
+.hero h1 .green {
+  color: var(--green);
+  text-shadow: 0 0 40px rgba(69,255,155,.25);
+}
+
+.hero-description {
+  margin-top: 32px;
+  max-width: 520px;
+  color: #aac3b8;
+  font-size: 19px;
+  line-height: 1.6;
+}
+
+.hero-description strong { color: var(--green); }
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 38px;
+}
+
+.btn {
+  padding: 15px 25px;
+  border: 1px solid var(--green);
+  background: var(--green);
+  color: #03140b;
+  font-family: Orbitron, sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: .3s;
+  clip-path: polygon(0 0, 91% 0, 100% 25%, 100% 100%, 9% 100%, 0 75%);
+}
+
+.btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 30px rgba(69,255,155,.35);
+}
+
+.btn.secondary {
+  background: transparent;
+  color: var(--blue);
+  border-color: var(--blue);
+}
+
+.btn.secondary:hover {
+  background: var(--blue);
+  color: #00111b;
+  box-shadow: 0 0 25px rgba(38,191,255,.3);
+}
+
+.hero-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 55px;
+  font-family: Orbitron, sans-serif;
+  font-size: 9px;
+  color: var(--muted);
+  letter-spacing: 2px;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--green);
+  border-radius: 50%;
+  box-shadow: 0 0 15px var(--green);
+  animation: blink 1.4s infinite;
+}
+
+.hero-orb {
+  position: absolute;
+  right: 9%;
+  top: 28%;
+  width: clamp(160px, 24vw, 320px);
+  aspect-ratio: 1;
+  border: 1px solid rgba(38,191,255,.3);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  animation: pulse 4s ease-in-out infinite;
+}
+
+.hero-orb::before, .hero-orb::after {
+  content: "";
+  position: absolute;
+  inset: 15px;
+  border: 1px dashed rgba(69,255,155,.4);
+  border-radius: 50%;
+  animation: rotate 22s linear infinite;
+}
+
+.hero-orb::after {
+  inset: -25px;
+  border: 1px solid rgba(38,191,255,.12);
+  animation-direction: reverse;
+  animation-duration: 35s;
+}
+
+.hero-orb span {
+  font-size: clamp(75px, 13vw, 160px);
+  filter: drop-shadow(0 0 25px rgba(69,255,155,.5));
+}
+
+.orb-label {
+  position: absolute;
+  bottom: -42px;
+  font-family: Orbitron, sans-serif;
+  color: var(--blue);
+  font-size: 9px;
+  letter-spacing: 3px;
+  white-space: nowrap;
+}
+
+.ticker {
+  background: linear-gradient(90deg, var(--green2), var(--blue2));
+  color: #00140c;
+  overflow: hidden;
+  padding: 12px 0;
+  font-family: Orbitron, sans-serif;
+  font-weight: 900;
+  font-size: 11px;
+  letter-spacing: 3px;
+  white-space: nowrap;
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: ticker 30s linear infinite;
+}
+
+.ticker-track span { padding: 0 35px; }
+
+@keyframes ticker {
+  to { transform: translateX(-50%); }
+}
+
+section {
+  padding: 110px 9%;
+  position: relative;
+}
+
+.section-head {
+  margin-bottom: 50px;
+}
+
+.section-number {
+  color: var(--blue);
+  font-family: Orbitron, sans-serif;
+  font-size: 10px;
+  letter-spacing: 4px;
+  margin-bottom: 12px;
+}
+
+.section-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(43px, 7vw, 80px);
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: .9;
+}
+
+.section-title span { color: var(--green); }
+
+.section-subtitle {
+  color: var(--muted);
+  max-width: 620px;
+  font-size: 18px;
+  line-height: 1.5;
+  margin-top: 18px;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  gap: 30px;
+}
+
+.panel {
+  background: linear-gradient(145deg, rgba(13,34,32,.95), rgba(5,17,18,.95));
+  border: 1px solid var(--line);
+  padding: 32px;
+  position: relative;
+  overflow: hidden;
+  transition: .35s;
+}
+
+.panel::before {
+  content: "";
+  position: absolute;
+  height: 2px;
+  width: 70px;
+  background: var(--green);
+  top: 0;
+  left: 0;
+  box-shadow: 0 0 15px var(--green);
+}
+
+.panel:hover {
+  transform: translateY(-6px);
+  border-color: rgba(69,255,155,.4);
+}
+
+.panel h3 {
+  font-family: Orbitron, sans-serif;
+  font-size: 15px;
+  margin-bottom: 18px;
+  color: var(--green);
+}
+
+.panel p {
+  color: #b0c8bd;
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.stat-box {
+  padding: 20px;
+  background: rgba(38,191,255,.055);
+  border: 1px solid rgba(38,191,255,.17);
+}
+
+.stat-box strong {
+  display: block;
+  font-family: Orbitron, sans-serif;
+  color: var(--blue);
+  font-size: 25px;
+}
+
+.stat-box small {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--muted);
+}
+
+.quote {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 35px;
+  line-height: 1.1;
+  color: var(--white);
+  font-weight: 800;
+  margin-top: 25px;
+}
+
+.quote span { color: var(--green); }
+
+.rules-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.rule-card {
+  background: linear-gradient(145deg, #0c201e, #071211);
+  border: 1px solid var(--line);
+  padding: 27px;
+  min-height: 225px;
+  position: relative;
+  transition: .35s;
+  overflow: hidden;
+}
+
+.rule-card:hover {
+  transform: translateY(-7px);
+  border-color: var(--blue);
+  box-shadow: 0 12px 40px rgba(38,191,255,.08);
+}
+
+.rule-card .icon {
+  font-size: 30px;
+  margin-bottom: 22px;
+  display: block;
+}
+
+.rule-card h3 {
+  font-family: Orbitron, sans-serif;
+  color: var(--blue);
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+
+.rule-card p {
+  color: #a6bdb4;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.rule-card .index {
+  position: absolute;
+  right: 17px;
+  top: 10px;
+  font-family: Orbitron, sans-serif;
+  font-size: 40px;
+  font-weight: 900;
+  color: rgba(69,255,155,.07);
+}
+
+.warning-panel {
+  margin-top: 25px;
+  border: 1px solid rgba(255,82,110,.3);
+  background: rgba(255,82,110,.055);
+  padding: 25px 30px;
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+}
+
+.warning-panel .icon { font-size: 27px; }
+.warning-panel h3 {
+  color: var(--danger);
+  font-family: Orbitron, sans-serif;
+  font-size: 12px;
+  margin-bottom: 7px;
+}
+.warning-panel p { color: #c4b3b8; font-size: 16px; line-height: 1.5; }
+
+.d20-section {
+  background: linear-gradient(90deg, rgba(0,40,35,.4), rgba(0,25,45,.4));
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.d20-layout {
+  display: grid;
+  grid-template-columns: .8fr 1.2fr;
+  gap: 50px;
+  align-items: center;
+}
+
+.dice-visual {
+  min-height: 340px;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+
+.dice {
+  width: 170px;
+  height: 170px;
+  background: linear-gradient(145deg, #1c9e72, #0753b7);
+  clip-path: polygon(50% 0%, 94% 25%, 94% 75%, 50% 100%, 6% 75%, 6% 25%);
+  display: grid;
+  place-items: center;
+  font-family: Orbitron, sans-serif;
+  font-size: 60px;
+  font-weight: 900;
+  color: white;
+  filter: drop-shadow(0 0 35px rgba(38,191,255,.5));
+  animation: pulse 3s infinite;
+  position: relative;
+}
+
+.dice-ring {
+  position: absolute;
+  width: 290px;
+  height: 290px;
+  border: 1px dashed rgba(69,255,155,.3);
+  border-radius: 50%;
+  animation: rotate 18s linear infinite;
+}
+
+.dice-ring::before {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--green);
+  top: 15%;
+  left: 8%;
+  box-shadow: 0 0 15px var(--green);
+}
+
+.d20-copy h3 {
+  font-family: Orbitron, sans-serif;
+  color: var(--green);
+  font-size: 15px;
+  margin-bottom: 15px;
+}
+
+.d20-copy p {
+  color: #b0c8bd;
+  font-size: 18px;
+  line-height: 1.7;
+  margin-bottom: 15px;
+}
+
+.d20-copy strong { color: var(--blue); }
+
+.goalkeeper-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.goalkeeper-result {
+  padding: 17px 9px;
+  background: rgba(38,191,255,.07);
+  border: 1px solid rgba(38,191,255,.2);
+  text-align: center;
+  font-size: 14px;
+  color: var(--white);
+}
+
+.goalkeeper-result span {
+  display: block;
+  font-size: 23px;
+  margin-bottom: 8px;
+}
+
+.field-section {
+  overflow: hidden;
+}
+
+.field {
+  max-width: 900px;
+  margin: 0 auto;
+  min-height: 390px;
+  border: 2px solid rgba(69,255,155,.5);
+  border-radius: 6px;
+  position: relative;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 49px, rgba(69,255,155,.04) 50px),
+    repeating-linear-gradient(90deg, rgba(0,130,75,.15) 0 50%, rgba(0,90,80,.13) 50% 100%);
+  box-shadow: 0 0 35px rgba(69,255,155,.08), inset 0 0 40px rgba(69,255,155,.04);
+}
+
+.field::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  border-left: 1px solid rgba(69,255,155,.45);
+}
+
+.field::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 100px;
+  height: 100px;
+  border: 1px solid rgba(69,255,155,.45);
+  border-radius: 50%;
+  transform: translate(-50%,-50%);
+}
+
+.goal {
+  position: absolute;
+  top: 35%;
+  width: 32px;
+  height: 30%;
+  border: 2px solid var(--blue);
+  box-shadow: 0 0 12px rgba(38,191,255,.35);
+}
+
+.goal.left { left: -2px; border-left: 0; }
+.goal.right { right: -2px; border-right: 0; }
+
+.player-dot {
+  position: absolute;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: var(--green);
+  border: 3px solid #fff;
+  box-shadow: 0 0 15px var(--green);
+  z-index: 2;
+  animation: pulse 2s infinite;
+}
+
+.player-dot.blue-team {
+  background: var(--blue);
+  box-shadow: 0 0 15px var(--blue);
+}
+
+.field-label {
+  text-align: center;
+  margin-top: 20px;
+  color: var(--muted);
+  font-family: Orbitron, sans-serif;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.training-section {
+  background: linear-gradient(180deg, rgba(4,20,17,.8), rgba(4,12,17,.9));
+}
+
+.schedule {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.schedule-card {
+  border: 1px solid var(--line);
+  padding: 25px;
+  background: rgba(10,30,27,.75);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.schedule-card .clock {
+  font-family: Orbitron, sans-serif;
+  font-size: 28px;
+  color: var(--green);
+  white-space: nowrap;
+}
+
+.schedule-card small {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--muted);
+}
+
+.schedule-card strong {
+  font-family: Orbitron, sans-serif;
+  font-size: 11px;
+}
+
+.open-status {
+  padding: 18px 22px;
+  border: 1px solid var(--line);
+  background: rgba(69,255,155,.055);
+  margin-bottom: 35px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 16px;
+}
+
+.open-status.closed {
+  border-color: rgba(255,82,110,.35);
+  background: rgba(255,82,110,.055);
+}
+
+.open-status.closed .status-dot {
+  background: var(--danger);
+  box-shadow: 0 0 12px var(--danger);
+}
+
+.training-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+  align-items: start;
+}
+
+.training-box {
+  background: linear-gradient(145deg, #0b211c, #071310);
+  border: 1px solid var(--line);
+  padding: 30px;
+  position: relative;
+}
+
+.training-box h3 {
+  font-family: Orbitron, sans-serif;
+  color: var(--green);
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+.training-box > p {
+  color: var(--muted);
+  font-size: 15px;
+  margin-bottom: 24px;
+  line-height: 1.5;
+}
+
+.training-select {
+  margin-bottom: 18px;
+}
+
+.training-select label {
+  display: block;
+  color: var(--blue);
+  font-family: Orbitron, sans-serif;
+  font-size: 10px;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+select {
+  width: 100%;
+  background: #071512;
+  color: var(--white);
+  border: 1px solid rgba(69,255,155,.3);
+  padding: 14px;
+  outline: none;
+  cursor: pointer;
+}
+
+select:focus { border-color: var(--green); }
+
+.reward-preview {
+  background: rgba(38,191,255,.06);
+  border: 1px solid rgba(38,191,255,.2);
+  padding: 18px;
+  margin: 22px 0;
+}
+
+.reward-preview small {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.reward-preview strong {
+  font-family: Orbitron, sans-serif;
+  color: var(--green);
+  font-size: 20px;
+}
+
+.training-submit {
+  width: 100%;
+}
+
+.training-submit:disabled {
+  opacity: .35;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.training-progress {
+  margin-top: 20px;
+  padding: 15px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.progress-track {
+  height: 6px;
+  background: #142722;
+  margin-top: 12px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--green), var(--blue));
+  transition: .5s;
+}
+
+.benefit-link {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.benefit-link:last-child { border-bottom: 0; }
+
+.benefit-link .benefit-name {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.benefit-link .benefit-name small {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+  margin-top: 3px;
+}
+
+.benefit-link .benefit-icon { font-size: 25px; }
+
+.benefit-link .benefit-points {
+  color: var(--green);
+  font-family: Orbitron, sans-serif;
+  font-size: 10px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.points-section {
+  background: linear-gradient(135deg, rgba(0,55,45,.3), rgba(0,35,75,.2));
+}
+
+.wallet {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  margin-bottom: 35px;
+}
+
+.wallet-card {
+  padding: 22px 15px;
+  background: rgba(7,25,22,.9);
+  border: 1px solid var(--line);
+  text-align: center;
+  transition: .3s;
+}
+
+.wallet-card:hover {
+  border-color: var(--green);
+  transform: translateY(-5px);
+}
+
+.wallet-card .wallet-emoji { font-size: 28px; }
+
+.wallet-card small {
+  display: block;
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 1px;
+  margin: 10px 0;
+}
+
+.wallet-card strong {
+  font-family: Orbitron, sans-serif;
+  color: var(--green);
+  font-size: 17px;
+  overflow-wrap: anywhere;
+}
+
+
+.skill-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.skill-card {
+  background: linear-gradient(145deg, #0d211e, #071211);
+  border: 1px solid var(--line);
+  padding: 27px;
+  position: relative;
+  overflow: hidden;
+  transition: .35s;
+}
+
+.skill-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--blue);
+}
+
+.skill-card .skill-emoji {
+  font-size: 30px;
+  margin-bottom: 18px;
+}
+
+.skill-card h3 {
+  font-family: Orbitron, sans-serif;
+  font-size: 12px;
+  margin-bottom: 10px;
+  color: var(--white);
+}
+
+.skill-card p {
+  color: var(--muted);
+  font-size: 15px;
+  min-height: 43px;
+  line-height: 1.4;
+}
+
+.skill-price {
+  margin: 20px 0;
+  color: var(--green);
+  font-family: Orbitron, sans-serif;
+  font-size: 15px;
+}
+
+.skill-price small {
+  display: block;
+  font-family: Rajdhani, sans-serif;
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 5px;
+}
+
+.pay-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pay-button {
+  padding: 11px 9px;
+  background: transparent;
+  border: 1px solid var(--green);
+  color: var(--green);
+  font-family: Orbitron, sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.pay-button:hover {
+  background: var(--green);
+  color: #00150b;
+}
+
+
+.history-box {
+  margin-top: 30px;
+  background: rgba(5,20,17,.9);
+  border: 1px solid var(--line);
+  padding: 25px;
+}
+
+.history-box h3 {
+  color: var(--blue);
+  font-family: Orbitron, sans-serif;
+  font-size: 12px;
+  margin-bottom: 15px;
+}
+
+.history-list {
+  max-height: 230px;
+  overflow-y: auto;
+}
+
+.history-item {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: #aec5ba;
+  font-size: 15px;
+}
+
+.history-item strong { color: var(--green); }
+
+.history-empty {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.note {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+  margin-top: 18px;
+}
+
+.rules-final {
+  text-align: center;
+  padding: 80px 20px;
+  border-top: 1px solid var(--line);
+  background: radial-gradient(ellipse at center, rgba(0,130,85,.12), transparent 70%);
+}
+
+.rules-final h2 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(40px, 8vw, 85px);
+  font-weight: 900;
+  line-height: .95;
+}
+
+.rules-final h2 span { color: var(--green); }
+
+.rules-final p {
+  color: var(--muted);
+  margin-top: 20px;
+  font-size: 18px;
+}
+
+footer {
+  border-top: 1px solid var(--line);
+  padding: 30px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+footer strong {
+  font-family: Orbitron, sans-serif;
+  color: var(--green);
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+#toast {
+  position: fixed;
+  z-index: 500;
+  right: 25px;
+  bottom: 25px;
+  max-width: 330px;
+  padding: 18px 22px;
+  background: #0d2920;
+  color: var(--green);
+  border: 1px solid var(--green);
+  box-shadow: 0 0 25px rgba(69,255,155,.2);
+  font-family: Orbitron, sans-serif;
+  font-size: 10px;
+  letter-spacing: 1px;
+  transform: translateY(150px);
+  opacity: 0;
+  transition: .4s;
+}
+
+#toast.show {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 1000px) {
+  .hero-orb { right: 5%; opacity: .5; }
+  .rules-grid { grid-template-columns: repeat(2, 1fr); }
+  .skill-grid { grid-template-columns: repeat(2, 1fr); }
+  .wallet { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 720px) {
+  header { height: 66px; padding: 0 5%; }
+  .logo { font-size: 11px; }
+  .menu-toggle { display: block; }
+  nav {
+    position: absolute;
+    top: 66px;
+    left: 0;
+    width: 100%;
+    padding: 20px 6%;
+    background: rgba(3,12,11,.98);
+    border-bottom: 1px solid var(--line);
+    display: none;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+  nav.active { display: flex; }
+  nav a { font-size: 11px; }
+  .hero { padding: 125px 7% 75px; min-height: 90vh; }
+  .hero-orb { right: -80px; top: 36%; opacity: .18; }
+  .hero h1 { font-size: clamp(64px, 16vw, 105px); }
+  .hero-description { font-size: 17px; }
+  section { padding: 80px 6%; }
+  .about-grid, .d20-layout, .training-layout { grid-template-columns: 1fr; }
+  .rules-grid { grid-template-columns: 1fr 1fr; }
+  .goalkeeper-grid { grid-template-columns: 1fr 1fr; }
+  .schedule { grid-template-columns: 1fr; }
+  .wallet { grid-template-columns: repeat(2, 1fr); }
+  .skill-grid { grid-template-columns: 1fr 1fr; }
+  .dice-visual { min-height: 260px; }
+  footer { flex-direction: column; text-align: center; }
+}
+
+@media (max-width: 430px) {
+  .rules-grid, .skill-grid { grid-template-columns: 1fr; }
+  .hero-buttons { flex-direction: column; align-items: stretch; }
+  .btn { text-align: center; }
+  .wallet-card { padding: 17px 8px; }
+  .wallet-card strong { font-size: 14px; }
+  .schedule-card { padding: 18px; }
+  .schedule-card .clock { font-size: 23px; }
+  .training-box, .panel { padding: 22px; }
+  .warning-panel { padding: 18px; }
+}
+</style>
+</head>
+
+<body>
+<div id="particles"></div>
+
+<header>
+  <a href="#inicio" class="logo">
+    <div class="logo-symbol"><span>BL</span></div>
+    <div>
+      BLUE LOCK
+      <small>PROYECTO EGOÍSTA</small>
+    </div>
+  </a>
+
+  <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button>
+
+  <nav id="nav">
+    <a href="#inicio">INICIO</a>
+    <a href="#proyecto">PROYECTO</a>
+    <a href="#reglas">REGLAS</a>
+    <a href="#entrenamiento">ENTRENAMIENTO</a>
+    <a href="#habilidades">HABILIDADES</a>
+    <a href="#puntos">PUNTOS</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-grid"></div>
+
+  <div class="hero-content">
+    <div class="overline">SISTEMA DE COMPETENCIA // D20</div>
+
+    <h1>
+      BLUE LOCK<br>
+      <span class="blue">PROYECTO</span><br>
+      <span class="green">EGOÍSTA.</span>
+    </h1>
+
+    <p class="hero-description">
+      No estamos buscando jugadores comunes.
+      Estamos construyendo <strong>egos capaces de dominar el campo.</strong>
+      Cada decisión importa. Cada lanzamiento define una historia.
+      Solo los que evolucionan sobreviven.
+    </p>
+
+    <div class="hero-buttons">
+      <a href="#reglas" class="btn">CONOCER EL SISTEMA ↗</a>
+      <a href="#entrenamiento" class="btn secondary">IR AL GIMNASIO</a>
+    </div>
+
+    <div class="hero-status">
+      <span class="status-dot"></span>
+      PAGINA HECHA POR LEONARDO LUNA (JULY)
+    </div>
+  </div>
+
+  <div class="hero-orb">
+    <span>⚽</span>
+    <div class="orb-label">EVOLVE YOUR EGO</div>
+  </div>
+</section>
+
+<div class="ticker">
+  <div class="ticker-track">
+    <span>NO EXISTE EL TALENTO SIN EVOLUCIÓN</span>
+    <span>✦</span>
+    <span>3 VS 3 // D20 SYSTEM</span>
+    <span>✦</span>
+    <span>YOUR EGO IS YOUR WEAPON</span>
+    <span>✦</span>
+    <span>NO EXISTE EL TALENTO SIN EVOLUCIÓN</span>
+    <span>✦</span>
+    <span>3 VS 3 // D20 SYSTEM</span>
+    <span>✦</span>
+    <span>YOUR EGO IS YOUR WEAPON</span>
+    <span>✦</span>
+  </div>
+</div>
+
+<!-- PROYECTO -->
+<section id="proyecto">
+  <div class="section-head reveal">
+    <div class="section-number">01 // IDENTIDAD DEL PROYECTO</div>
+    <h2 class="section-title">¿QUÉ ES EL <span>PROYECTO?</span></h2>
+    <p class="section-subtitle">
+      Un grupo de rol futbolístico donde las decisiones, las habilidades
+      y el desarrollo individual construyen el resultado colectivo.
+    </p>
+  </div>
+
+  <div class="about-grid">
+    <div class="panel reveal">
+      <h3>⚡ EL CONCEPTO</h3>
+      <p>
+        Blue Lock: Proyecto Egoísta es un sistema de rol basado en el fútbol,
+        donde cada participante interpreta a su propio personaje y compite
+        mediante un sistema de dados de veinte caras (D20).
+      </p>
+      <br>
+      <p>
+        Los partidos se desarrollan en formato <strong>3 contra 3</strong>,
+        con porteros y turnos alternados entre equipos. El rendimiento
+        individual, la estrategia y la evolución del personaje son
+        fundamentales.
+      </p>
+      <div class="quote">
+        "EL CAMPO NO PREMIA LAS EXCUSAS.
+        <span>PREMIA LA EVOLUCIÓN."</span>
+      </div>
+    </div>
+
+    <div class="panel reveal">
+      <h3>◈ ESTRUCTURA DEL SISTEMA</h3>
+      <p>
+        Cada jugador cuenta con estadísticas, habilidades básicas y
+        especiales. Estas pueden mejorar mediante entrenamientos y
+        adquisición de beneficios.
+      </p>
+
+      <div class="stat-grid">
+        <div class="stat-box">
+          <strong>3 VS 3</strong>
+          <small>FORMATO DE PARTIDO</small>
+        </div>
+        <div class="stat-box">
+          <strong>D20</strong>
+          <small>SISTEMA DE DADOS</small>
+        </div>
+        <div class="stat-box">
+          <strong>2</strong>
+          <small>ENTRENAMIENTOS DIARIOS</small>
+        </div>
+        <div class="stat-box">
+          <strong>1</strong>
+          <small>HABILIDAD ESPECIAL</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REGLAS -->
+<section id="reglas">
+  <div class="section-head reveal">
+    <div class="section-number">02 // MANUAL DE COMPETENCIA</div>
+    <h2 class="section-title">REGLAS DEL <span>JUEGO.</span></h2>
+    <p class="section-subtitle">
+      Cada movimiento tiene consecuencias. Conocé el funcionamiento
+      del sistema antes de entrar al campo.
+    </p>
+  </div>
+
+  <div class="rules-grid">
+
+    <article class="rule-card reveal">
+      <span class="index">01</span>
+      <span class="icon">🎲</span>
+      <h3>SISTEMA D20</h3>
+      <p>
+        Cada jugada se resuelve mediante una tirada de dado de veinte caras.
+        El resultado determina el desarrollo de la acción según las reglas
+        y estadísticas del personaje.
+      </p>
+    </article>
+
+    <article class="rule-card reveal">
+      <span class="index">02</span>
+      <span class="icon">⚽</span>
+      <h3>TURNOS POR EQUIPO</h3>
+      <p>
+        Los turnos se alternan entre un equipo y otro, independientemente
+        de la cantidad de jugadores. Las acciones se realizan respetando
+        el turno correspondiente.
+      </p>
+    </article>
+
+    <article class="rule-card reveal">
+      <span class="index">03</span>
+      <span class="icon">📋</span>
+      <h3>REGISTRO DE ERRORES</h3>
+      <p>
+        Cada error cometido durante el encuentro queda registrado.
+        Las decisiones tienen consecuencias y deben asumirse.
+      </p>
+    </article>
+
+    <article class="rule-card reveal">
+      <span class="index">04</span>
+      <span class="icon">🔥</span>
+      <h3>HABILIDAD BÁSICA</h3>
+      <p>
+        La habilidad básica puede utilizarse dos veces por partido.
+        Administrá correctamente sus usos.
+      </p>
+    </article>
+
+    <article class="rule-card reveal">
+      <span class="index">05</span>
+      <span class="icon">🌟</span>
+      <h3>HABILIDAD ESPECIAL</h3>
+      <p>
+        La habilidad especial solamente puede utilizarse una vez
+        por partido. Elegí el momento adecuado.
+      </p>
+    </article>
+
+    <article class="rule-card reveal">
+      <span class="index">06</span>
+      <span class="icon">⚠️</span>
+      <h3>ACCIONES GASTADAS</h3>
+      <p>
+        Si fallás la acción o el dado determina que no se consigue
+        el objetivo, la jugada se considera gastada en vano.
+      </p>
+    </article>
+
+    <article class="rule-card reveal">
+      <span class="index">07</span>
+      <span class="icon">🧤</span>
+      <h3>DEFENSA DEL ARQUERO</h3>
+      <p>
+        Cuando el equipo está por recibir un gol, dispone de dos
+        tiradas de arquero. Cualquier jugador puede activar estas tiradas.
+      </p>
+    </article>
+
+    <article class="rule-card reveal">
+      <span class="index">08</span>
+      <span class="icon">🥅</span>
+      <h3>RESULTADOS DEL ARQUERO</h3>
+      <p>
+        Las tiradas pueden determinar uno de cuatro resultados:
+        poste, atajada con rebote, atajada con retención o gol.
+      </p>
+    </article>
+
+    <article class="rule-card reveal">
+      <span class="index">09</span>
+      <span class="icon">⚖️</span>
+      <h3>EMPATE EN 1 VS 1</h3>
+      <p>
+        Si ambos resultados empatan en un enfrentamiento uno contra uno,
+        se considera falta a favor del atacante.
+      </p>
+    </article>
+
+    <article class="rule-card reveal">
+      <span class="index">10</span>
+      <span class="icon">🎯</span>
+      <h3>TIROS LIBRES</h3>
+      <p>
+        El resultado del tiro libre depende del dado y del casillero
+        que ocupa el jugador en la cancha.
+      </p>
+    </article>
+
+    <article class="rule-card reveal">
+      <span class="index">11</span>
+      <span class="icon">⏳</span>
+      <h3>RESPETAR LAS TIRADAS</h3>
+      <p>
+        No se permiten jugadas ni tiradas simultáneas. Hay que esperar
+        el resultado del dado para que la historia continúe.
+      </p>
+    </article>
+
+    <article class="rule-card reveal">
+      <span class="index">12</span>
+      <span class="icon">🔄</span>
+      <h3>CONTINUIDAD</h3>
+      <p>
+        Una vez resuelta la acción y continuada la narración, se respeta
+        el orden establecido hasta que vuelva el turno del equipo.
+      </p>
+    </article>
+
+  </div>
+
+  <div class="warning-panel reveal">
+    <span class="icon">🚫</span>
+    <div>
+      <h3>REGLA FUNDAMENTAL: NO REALIZAR ACCIONES SIMULTÁNEAS</h3>
+      <p>
+        Esperá a que el dado dé su resultado. La historia debe continuar
+        antes de que se realice otra acción. No te adelantes al turno
+        del equipo ni interrumpas la resolución de una jugada.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- D20 -->
+<section class="d20-section">
+  <div class="d20-layout">
+    <div class="dice-visual reveal">
+      <div class="dice-ring"></div>
+      <div class="dice">D20</div>
+    </div>
+
+    <div class="d20-copy reveal">
+      <div class="section-number">03 // MOTOR DE DECISIONES</div>
+      <h2 class="section-title">EL DESTINO SE <span>LANZA.</span></h2>
+      <br>
+      <h3>¿CÓMO FUNCIONA EL SISTEMA D20?</h3>
+      <p>
+        D20 significa dado de veinte caras. En este sistema, las acciones
+        realizadas durante el partido se resuelven con tiradas.
+      </p>
+      <p>
+        El dado interviene en el desarrollo de las jugadas y determina
+        sus resultados de acuerdo con la acción, las estadísticas y
+        las reglas correspondientes.
+      </p>
+      <p>
+        No alcanza con querer realizar una jugada:
+        <strong>el resultado del dado es parte fundamental de la resolución.</strong>
+      </p>
+
+      <div class="goalkeeper-grid">
+        <div class="goalkeeper-result"><span>🥅</span>POSTE</div>
+        <div class="goalkeeper-result"><span>🧤</span>ATAJA Y REBOTE</div>
+        <div class="goalkeeper-result"><span>🤲</span>ATAJA Y RETIENE</div>
+        <div class="goalkeeper-result"><span>⚽</span>GOL</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CANCHA -->
+<section class="field-section">
+  <div class="section-head reveal">
+    <div class="section-number">04 // CAMPO DE BATALLA</div>
+    <h2 class="section-title">EL CAMPO ES <span>DE TODOS.</span></h2>
+    <p class="section-subtitle">
+      Dos equipos. Tres jugadores por lado. Un objetivo:
+      imponer tu ego sobre el rival.
+    </p>
+  </div>
+
+  <div class="field reveal">
+    <div class="goal left"></div>
+    <div class="goal right"></div>
+
+    <!-- Equipo verde -->
+    <div class="player-dot" style="left:18%;top:25%"></div>
+    <div class="player-dot" style="left:28%;top:48%"></div>
+    <div class="player-dot" style="left:18%;top:72%"></div>
+
+    <!-- Equipo azul -->
+    <div class="player-dot blue-team" style="right:18%;top:25%"></div>
+    <div class="player-dot blue-team" style="right:28%;top:48%"></div>
+    <div class="player-dot blue-team" style="right:18%;top:72%"></div>
+
+    <!-- Arqueros -->
+    <div class="player-dot" style="left:3%;top:48%;width:15px;height:15px;background:#ffdf70"></div>
+    <div class="player-dot blue-team" style="right:3%;top:48%;width:15px;height:15px;background:#ffdf70"></div>
+  </div>
+
+  <div class="field-label">ESQUEMA ILUSTRATIVO // 3 VS 3 + PORTEROS</div>
+</section>
+
+<!-- ENTRENAMIENTOS -->
+<section class="training-section" id="entrenamiento">
+  <div class="section-head reveal">
+    <div class="section-number">05 // CENTRO DE EVOLUCIÓN</div>
+    <h2 class="section-title">EL GIMNASIO DEL <span>EGO.</span></h2>
+    <p class="section-subtitle">
+      El talento puede desarrollarse. Entrená, conseguí puntos y
+      convertite en una versión superior de tu personaje.
+    </p>
+  </div>
+
+  <div class="schedule reveal">
+    <div class="schedule-card">
+      <div class="clock">14:00</div>
+      <div>
+        <small>APERTURA</small>
+        <strong>INICIO DE ENTRENAMIENTOS</strong>
+      </div>
+    </div>
+    <div class="schedule-card">
+      <div class="clock">22:00</div>
+      <div>
+        <small>CIERRE</small>
+        <strong>FIN DE ENTRENAMIENTOS</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="open-status reveal" id="openStatus">
+    <span class="status-dot"></span>
+    <span id="statusText">Consultando horario...</span>
+  </div>
+
+  <div class="training-layout">
+    <div class="training-box reveal">
+      <h3>🏋️ SELECCIONÁ TU ENTRENAMIENTO</h3>
+      <p>
+        Tenés dos entrenamientos disponibles por día.
+        Podés repetir el mismo entrenamiento dos veces.
+        Cada sesión suma puntos al atributo correspondiente.
+      </p>
+
+      <div class="training-select">
+        <label for="training1">ENTRENAMIENTO 01</label>
+        <select id="training1">
+          <option value="fuerza">🦾 Fuerza — 150 puntos</option>
+          <option value="velocidad">🦿 Velocidad — 150 puntos</option>
+          <option value="tecnico">🧠 Técnico — 200 puntos</option>
+          <option value="defensivo">👁️ Defensivo — 150 puntos</option>
+          <option value="intensivo">🫀 Intensivo — 150 puntos</option>
+        </select>
+      </div>
+
+      <div class="training-select">
+        <label for="training2">ENTRENAMIENTO 02</label>
+        <select id="training2">
+          <option value="velocidad">🦿 Velocidad — 150 puntos</option>
+          <option value="fuerza">🦾 Fuerza — 150 puntos</option>
+          <option value="tecnico">🧠 Técnico — 200 puntos</option>
+          <option value="defensivo">👁️ Defensivo — 150 puntos</option>
+          <option value="intensivo">🫀 Intensivo — 150 puntos</option>
+        </select>
+      </div>
+
+      <div class="reward-preview">
+        <small>GANANCIA TOTAL DE LA SESIÓN</small>
+        <strong id="trainingPreview">300 PUNTOS</strong>
+        <p id="trainingDetail" style="color:#9db8ae;font-size:14px;margin-top:9px">
+          🦾 150 + 🦿 150
+        </p>
+      </div>
+
+      <button class="btn training-submit" id="registerTraining">
+        CONFIRMAR ENTRENAMIENTOS ↗
+      </button>
+
+      <div class="training-progress">
+        <div id="dailyText">Entrenamientos realizados: 0 / 2</div>
+        <div class="progress-track">
+          <div class="progress-fill" id="dailyProgress"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="training-box reveal">
+      <h3>📊 ÁREAS DE ENTRENAMIENTO</h3>
+      <p>
+        Cada entrenamiento desarrolla un atributo específico.
+        Los puntos obtenidos se destinan a adquirir beneficios
+        relacionados con ese mismo atributo.
+      </p>
+
+      <div class="benefit-link">
+        <div>
+          <div class="benefit-name">🦾 FUERZA</div>
+          <small>Potencia física</small>
+        </div>
+        <div class="benefit-points">150 PTS</div>
+      </div>
+
+      <div class="benefit-link">
+        <div>
+          <div class="benefit-name">🦿 VELOCIDAD</div>
+          <small>Movimiento y aceleración</small>
+        </div>
+        <div class="benefit-points">150 PTS</div>
+      </div>
+
+      <div class="benefit-link">
+        <div>
+          <div class="benefit-name">🧠 TÉCNICO</div>
+          <small>Control y desarrollo técnico</small>
+        </div>
+        <div class="benefit-points">200 PTS</div>
+      </div>
+
+      <div class="benefit-link">
+        <div>
+          <div class="benefit-name">👁️ DEFENSIVO</div>
+          <small>Lectura y defensa</small>
+        </div>
+        <div class="benefit-points">150 PTS</div>
+      </div>
+
+      <div class="benefit-link">
+        <div>
+          <div class="benefit-name">🫀 INTENSIVO</div>
+          <small>Resistencia y rendimiento</small>
+        </div>
+        <div class="benefit-points">150 PTS</div>
+      </div>
+
+      <p class="note">
+        Las estadísticas iniciales de cada personaje son asignadas
+        según su historia y personalidad. Los entrenamientos permiten
+        sumar puntos para mejorar el juego y adquirir habilidades.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- PUNTOS -->
+<section class="points-section" id="puntos">
+  <div class="section-head reveal">
+    <div class="section-number">06 // ADMINISTRACIÓN DE RECURSOS</div>
+    <h2 class="section-title">TUS PUNTOS, <span>TU PODER.</span></h2>
+    <p class="section-subtitle">
+      Cada atributo acumula puntos. Utilizalos para desbloquear
+      beneficios y evolucionar a tu personaje.
+    </p>
+  </div>
+
+  <div class="wallet reveal">
+    <div class="wallet-card">
+      <div class="wallet-emoji">🦾</div>
+      <small>FUERZA</small>
+      <strong id="wallet-fuerza">0</strong>
+    </div>
+
+    <div class="wallet-card">
+      <div class="wallet-emoji">🦿</div>
+      <small>VELOCIDAD</small>
+      <strong id="wallet-velocidad">0</strong>
+    </div>
+
+    <div class="wallet-card">
+      <div class="wallet-emoji">🧠</div>
+      <small>TÉCNICO</small>
+      <strong id="wallet-tecnico">0</strong>
+    </div>
+
+    <div class="wallet-card">
+      <div class="wallet-emoji">👁️</div>
+      <small>DEFENSIVO</small>
+      <strong id="wallet-defensivo">0</strong>
+    </div>
+
+    <div class="wallet-card">
+      <div class="wallet-emoji">🫀</div>
+      <small>INTENSIVO</small>
+      <strong id="wallet-intensivo">0</strong>
+    </div>
+  </div>
+
+  <div class="section-head reveal" id="habilidades">
+    <div class="section-number">07 // ÁRBOL DE HABILIDADES</div>
+    <h2 class="section-title">DESBLOQUEÁ TU <span>POTENCIAL.</span></h2>
+    <p class="section-subtitle">
+      Gastá los puntos acumulados para adquirir nuevas habilidades
+      y beneficios para tu personaje.
+    </p>
+  </div>
+
+  <div class="skill-grid">
+
+    <article class="skill-card reveal">
+      <div class="skill-emoji">🌟</div>
+      <h3>HABILIDAD SUBESPECIAL</h3>
+      <p>Desbloqueá una nueva capacidad vinculada al atributo de fuerza.</p>
+      <div class="skill-price">
+        5.000 🦾
+        <small>COSTO DE ADQUISICIÓN</small>
+      </div>
+      <div class="pay-buttons">
+        <button class="pay-button" onclick="buySkill('subespecial','fuerza',5000)">
+          PAGAR CON 🦾 FUERZA
+        </button>
+      </div>
+    </article>
+
+    <article class="skill-card reveal">
+      <div class="skill-emoji">🟢</div>
+      <h3>AYUDA OFENSIVA</h3>
+      <p>Un beneficio enfocado en potenciar las capacidades ofensivas.</p>
+      <div class="skill-price">
+        1.500 🦿
+        <small>COSTO DE ADQUISICIÓN</small>
+      </div>
+      <div class="pay-buttons">
+        <button class="pay-button" onclick="buySkill('ayuda ofensiva','velocidad',1500)">
+          PAGAR CON 🦿 VELOCIDAD
+        </button>
+      </div>
+    </article>
+
+    <article class="skill-card reveal">
+      <div class="skill-emoji">🟣</div>
+      <h3>DESPERTAR</h3>
+      <p>Un beneficio de evolución asociado al desarrollo técnico del jugador.</p>
+      <div class="skill-price">
+        7.000 🧠
+        <small>COSTO DE ADQUISICIÓN</small>
+      </div>
+      <div class="pay-buttons">
+        <button class="pay-button" onclick="buySkill('despertar','tecnico',7000)">
+          PAGAR CON 🧠 TÉCNICO
+        </button>
+      </div>
+    </article>
+
+    <article class="skill-card reveal">
+      <div class="skill-emoji">🟢</div>
+      <h3>AYUDA DEFENSIVA</h3>
+      <p>Un beneficio destinado a reforzar las capacidades defensivas.</p>
+      <div class="skill-price">
+        1.500 👁️
+        <small>COSTO DE ADQUISICIÓN</small>
+      </div>
+      <div class="pay-buttons">
+        <button class="pay-button" onclick="buySkill('ayuda defensiva','defensivo',1500)">
+          PAGAR CON 👁️ DEFENSIVO
+        </button>
+      </div>
+    </article>
+
+    <article class="skill-card reveal">
+      <div class="skill-emoji">🔵</div>
+      <h3>REFUERZO COMÚN</h3>
+      <p>Un refuerzo adquirido utilizando los puntos de entrenamiento intensivo.</p>
+      <div class="skill-price">
+        1.500 🫀
+        <small>COSTO DE ADQUISICIÓN</small>
+      </div>
+      <div class="pay-buttons">
+        <button class="pay-button" onclick="buySkill('refuerzo común','intensivo',1500)">
+          PAGAR CON 🫀 INTENSIVO
+        </button>
+      </div>
+    </article>
+
+    <article class="skill-card reveal">
+      <div class="skill-emoji">🔵</div>
+      <h3>REFUERZO ESPECIAL</h3>
+      <p>Una versión especial del refuerzo con un costo de adquisición superior.</p>
+      <div class="skill-price">
+        3.500 🫀
+        <small>COSTO DE ADQUISICIÓN</small>
+      </div>
+      <div class="pay-buttons">
+        <button class="pay-button" onclick="buySkill('refuerzo especial','intensivo',3500)">
+          PAGAR CON 🫀 INTENSIVO
+        </button>
+      </div>
+    </article>
+
+  </div>
+
+  <div class="history-box reveal">
+    <h3>◈ REGISTRO DE EVOLUCIÓN</h3>
+    <div class="history-list" id="historyList">
+      <div class="history-empty">Todavía no hay movimientos registrados.</div>
+    </div>
+    <p class="note">
+      El registro muestra los entrenamientos y las adquisiciones
+      realizados desde este navegador.
+    </p>
+  </div>
+</section>
+
+<!-- FINAL -->
+<div class="rules-final reveal">
+  <div class="section-number">08 // DECLARACIÓN FINAL</div>
+  <h2>NO ESPERES A SER <span>EL MEJOR.</span><br>CONVERTITE EN ÉL.</h2>
+  <p>BLUE LOCK — PROYECTO EGOÍSTA // TU EGO, TU CAMINO, TU VICTORIA.</p>
+</div>
+
+</main>
+
+<footer>
+  <strong>BLUE LOCK // PROYECTO EGOÍSTA</strong>
+  <span>SISTEMA DE ROL D20 · 3 VS 3</span>
+  <span>EVOLVE YOUR EGO. © 2026</span>
+</footer>
+
+<div id="toast"></div>
+
+<script>
+/* ==========================================
+   BLUE LOCK — PROYECTO EGOÍSTA
+   SISTEMA DE ENTRENAMIENTOS Y PUNTOS
+========================================== */
+
+const trainingData = {
+  fuerza: {
+    name: "Fuerza",
+    emoji: "🦾",
+    points: 150
+  },
+  velocidad: {
+    name: "Velocidad",
+    emoji: "🦿",
+    points: 150
+  },
+  tecnico: {
+    name: "Técnico",
+    emoji: "🧠",
+    points: 200
+  },
+  defensivo: {
+    name: "Defensivo",
+    emoji: "👁️",
+    points: 150
+  },
+  intensivo: {
+    name: "Intensivo",
+    emoji: "🫀",
+    points: 150
+  }
+};
+
+const defaultWallet = {
+  fuerza: 0,
+  velocidad: 0,
+  tecnico: 0,
+  defensivo: 0,
+  intensivo: 0,
+};
+
+let wallet = loadWallet();
+let history = loadHistory();
+let daily = loadDaily();
+
+function loadWallet() {
+  try {
+    return {
+      ...defaultWallet,
+      ...JSON.parse(localStorage.getItem("bl_wallet") || "{}")
+    };
+  } catch {
+    return { ...defaultWallet };
+  }
+}
+
+function loadHistory() {
+  try {
+    return JSON.parse(localStorage.getItem("bl_history") || "[]");
+  } catch {
+    return [];
+  }
+}
+
+function loadDaily() {
+  try {
+    const saved = JSON.parse(localStorage.getItem("bl_daily") || "{}");
+    if (saved.date !== getToday()) {
+      return { date: getToday(), count: 0 };
+    }
+    return saved;
+  } catch {
+    return { date: getToday(), count: 0 };
+  }
+}
+
+function saveAll() {
+  localStorage.setItem("bl_wallet", JSON.stringify(wallet));
+  localStorage.setItem("bl_history", JSON.stringify(history));
+  localStorage.setItem("bl_daily", JSON.stringify(daily));
+}
+
+function getToday() {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/Argentina/Buenos_Aires",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit"
+  }).format(new Date());
+}
+
+function getArgentinaTime() {
+  const parts = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "America/Argentina/Buenos_Aires",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23"
+  }).formatToParts(new Date());
+
+  const hour = Number(parts.find(p => p.type === "hour").value);
+  const minute = Number(parts.find(p => p.type === "minute").value);
+
+  return hour * 60 + minute;
+}
+
+function isGymOpen() {
+  const minutes = getArgentinaTime();
+  return minutes >= 14 * 60 && minutes < 22 * 60;
+}
+
+function showToast(message) {
+  const toast = document.getElementById("toast");
+  toast.textContent = message;
+  toast.classList.add("show");
+
+  clearTimeout(window.toastTimeout);
+  window.toastTimeout = setTimeout(() => {
+    toast.classList.remove("show");
+  }, 3200);
+}
+
+/* ==========================================
+   HORARIOS
+========================================== */
+
+function updateStatus() {
+  const status = document.getElementById("openStatus");
+  const text = document.getElementById("statusText");
+  const button = document.getElementById("registerTraining");
+
+  const open = isGymOpen();
+
+  status.classList.toggle("closed", !open);
+
+  if (open) {
+    text.textContent = "GIMNASIO ABIERTO · PODÉS ENTRENAR HASTA LAS 22:00 (HORA ARGENTINA).";
+  } else {
+    text.textContent = "GIMNASIO CERRADO · HORARIO DE APERTURA: 14:00 A 22:00 (HORA ARGENTINA).";
+  }
+
+  updateDaily();
+}
+
+function updateDaily() {
+  if (daily.date !== getToday()) {
+    daily = { date: getToday(), count: 0 };
+    saveAll();
+  }
+
+  const count = Math.min(daily.count, 2);
+
+  document.getElementById("dailyText").textContent =
+    `Entrenamientos realizados: ${count} / 2`;
+
+  document.getElementById("dailyProgress").style.width =
+    (count / 2 * 100) + "%";
+
+  document.getElementById("registerTraining").disabled =
+    count >= 2 || !isGymOpen();
+}
+
+setInterval(updateStatus, 15000);
+updateStatus();
+
+/* ==========================================
+   PREVISUALIZACIÓN DE ENTRENAMIENTO
+========================================== */
+
+const select1 = document.getElementById("training1");
+const select2 = document.getElementById("training2");
+
+function updatePreview() {
+  const first = trainingData[select1.value];
+  const second = trainingData[select2.value];
+
+  const total = first.points + second.points;
+
+  document.getElementById("trainingPreview").textContent =
+    total.toLocaleString("es-AR") + " PUNTOS";
+
+  document.getElementById("trainingDetail").textContent =
+    `${first.emoji} ${first.points} + ${second.emoji} ${second.points}`;
+}
+
+select1.addEventListener("change", updatePreview);
+select2.addEventListener("change", updatePreview);
+
+updatePreview();
+
+/* ==========================================
+   REGISTRAR ENTRENAMIENTOS
+========================================== */
+
+document.getElementById("registerTraining").addEventListener("click", () => {
+  if (!isGymOpen()) {
+    showToast("EL GIMNASIO ESTÁ CERRADO.");
+    updateStatus();
+    return;
+  }
+
+  if (daily.count >= 2) {
+    showToast("YA REALIZASTE TUS DOS ENTRENAMIENTOS DE HOY.");
+    return;
+  }
+
+  const first = trainingData[select1.value];
+  const second = trainingData[select2.value];
+
+  wallet[select1.value] += first.points;
+  wallet[select2.value] += second.points;
+
+  daily.count += 2;
+
+  addHistory(
+    `${first.emoji} ${first.name} + ${second.emoji} ${second.name}`,
+    `+${first.points} ${first.emoji} / +${second.points} ${second.emoji}`
+  );
+
+  saveAll();
+  renderWallet();
+  updateDaily();
+
+  showToast("¡ENTRENAMIENTOS REGISTRADOS! PUNTOS ACTUALIZADOS.");
+
+  // Después de registrar, mostrar la billetera con los puntos actualizados.
+  setTimeout(() => {
+    document.getElementById("puntos").scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+  }, 450);
+});
+
+/* ==========================================
+   BILLETERA
+========================================== */
+
+function renderWallet() {
+  Object.keys(trainingData).forEach(key => {
+    document.getElementById("wallet-" + key).textContent =
+      wallet[key].toLocaleString("es-AR");
+  });
+
+  renderHistory();
+}
+
+/* ==========================================
+   COMPRAR HABILIDADES
+========================================== */
+
+function buySkill(name, category, cost) {
+  if (wallet[category] < cost) {
+    showToast("NO TENÉS SUFICIENTES PUNTOS DE " +
+      trainingData[category].name.toUpperCase() + ".");
+    return;
+  }
+
+  const confirmBuy = confirm(
+    `¿Querés adquirir ${name.toUpperCase()} por ${cost.toLocaleString("es-AR")} puntos ${trainingData[category].emoji}?`
+  );
+
+  if (!confirmBuy) return;
+
+  wallet[category] -= cost;
+
+  addHistory(
+    `Adquisición: ${name}`,
+    `-${cost.toLocaleString("es-AR")} ${trainingData[category].emoji}`
+  );
+
+  saveAll();
+  renderWallet();
+  showToast("¡BENEFICIO ADQUIRIDO: " + name.toUpperCase() + "!");
+}
+
+
+/* ==========================================
+   HISTORIAL
+========================================== */
+
+function addHistory(title, detail) {
+  history.unshift({
+    title,
+    detail,
+    date: new Date().toLocaleString("es-AR", {
+      timeZone: "America/Argentina/Buenos_Aires"
+    })
+  });
+
+  history = history.slice(0, 50);
+}
+
+function renderHistory() {
+  const container = document.getElementById("historyList");
+
+  if (!history.length) {
+    container.innerHTML =
+      '<div class="history-empty">Todavía no hay movimientos registrados.</div>';
+    return;
+  }
+
+  container.innerHTML = history.map(item => `
+    <div class="history-item">
+      <div>
+        <strong>${escapeHTML(item.title)}</strong>
+        <div style="font-size:12px;color:#78958a;margin-top:4px">
+          ${escapeHTML(item.date)}
+        </div>
+      </div>
+      <span>${escapeHTML(item.detail)}</span>
+    </div>
+  `).join("");
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[char]);
+}
+
+renderWallet();
+
+/* ==========================================
+   MENÚ RESPONSIVE
+========================================== */
+
+const menuToggle = document.getElementById("menuToggle");
+const nav = document.getElementById("nav");
+
+menuToggle.addEventListener("click", () => {
+  nav.classList.toggle("active");
+  menuToggle.textContent = nav.classList.contains("active") ? "✕" : "☰";
+});
+
+document.querySelectorAll("nav a").forEach(link => {
+  link.addEventListener("click", () => {
+    nav.classList.remove("active");
+    menuToggle.textContent = "☰";
+  });
+});
+
+/* ==========================================
+   PARTICULAS
+========================================== */
+
+const particles = document.getElementById("particles");
+
+for (let i = 0; i < 45; i++) {
+  const particle = document.createElement("span");
+  particle.className = "particle";
+
+  particle.style.left = Math.random() * 100 + "%";
+  particle.style.animationDuration = (8 + Math.random() * 15) + "s";
+  particle.style.animationDelay = (-Math.random() * 20) + "s";
+
+  if (Math.random() > .5) {
+    particle.style.background = "#26bfff";
+    particle.style.boxShadow = "0 0 12px #26bfff";
+  }
+
+  particles.appendChild(particle);
+}
+
+/* ==========================================
+   ANIMACIONES AL HACER SCROLL
+========================================== */
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: .12 });
+
+document.querySelectorAll(".reveal").forEach(element => {
+  observer.observe(element);
+});
+
+/* ==========================================
+   FIN DEL SISTEMA
+========================================== */
+</script>
+
+</body>
+</html>

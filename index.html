@@ -979,6 +979,50 @@ select:focus { border-color: var(--green); }
   white-space: nowrap;
 }
 
+
+/* ==========================================
+   SISTEMA DE PUNTOS INICIALES Y SIMULADOR
+========================================== */
+.legacy-box,.simulator-box{background:linear-gradient(145deg,#0b211c,#071310);border:1px solid var(--line);padding:30px;margin:30px 0;position:relative}
+.legacy-box h3,.simulator-box h3{font-family:Orbitron,sans-serif;color:var(--green);font-size:14px;margin-bottom:10px}
+.legacy-box p,.simulator-box p{color:var(--muted);font-size:16px;line-height:1.6;margin-bottom:18px}
+.legacy-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.legacy-field label,.sim-field label{display:block;font-family:Orbitron,sans-serif;color:var(--blue);font-size:10px;letter-spacing:1px;margin-bottom:8px}
+.legacy-field input,.sim-field input,.sim-field select{width:100%;background:#06130f;color:var(--white);border:1px solid rgba(69,255,155,.3);padding:13px;outline:none;min-width:0}
+.legacy-field input:focus,.sim-field input:focus{border-color:var(--green)}
+.legacy-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:18px}
+.legacy-status{color:var(--green);font-size:14px}
+.rules-explainer{margin:28px 0;padding:28px;border:1px solid rgba(38,191,255,.28);background:linear-gradient(120deg,rgba(38,191,255,.07),rgba(69,255,155,.045))}
+.rules-explainer h3{font-family:Orbitron,sans-serif;color:var(--cyan);font-size:14px;margin-bottom:14px}
+.rules-explainer p,.rules-explainer li{color:#b7cbc2;font-size:16px;line-height:1.65}
+.rules-explainer ol{padding-left:22px;margin:10px 0}
+.rules-explainer strong{color:var(--green)}
+.simulator-box{margin-top:34px;border-color:rgba(38,191,255,.3)}
+.simulator-top{display:flex;justify-content:space-between;gap:15px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.sim-stage{font-family:Orbitron,sans-serif;color:var(--cyan);font-size:11px;letter-spacing:1px}
+.sim-track{height:6px;background:#142722;margin:12px 0 22px;overflow:hidden}
+.sim-track span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--blue));transition:.4s}
+.sim-chat{height:290px;overflow-y:auto;background:#030c0b;border:1px solid var(--line);padding:16px;margin-bottom:20px;display:flex;flex-direction:column;gap:12px}
+.sim-message{max-width:90%;padding:12px 14px;line-height:1.5;font-size:15px;border:1px solid var(--line);background:#0b1c18;white-space:pre-wrap;overflow-wrap:anywhere}
+.sim-message.bot{align-self:flex-start;border-left:3px solid var(--blue)}
+.sim-message.player{align-self:flex-end;border-right:3px solid var(--green);background:#0b211b}
+.sim-message.system{align-self:center;text-align:center;color:var(--gold);font-size:13px;background:rgba(255,223,112,.06)}
+.sim-form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.sim-field.full{grid-column:1/-1}
+.sim-field textarea{width:100%;min-height:88px;resize:vertical;background:#06130f;color:var(--white);border:1px solid rgba(69,255,155,.3);padding:13px;font:inherit;outline:none}
+.sim-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.sim-actions .btn{border:0}
+.sim-result{padding:20px;border:1px solid var(--green);background:rgba(69,255,155,.07);margin-top:18px;line-height:1.6}
+.sim-result.loss{border-color:var(--gold);background:rgba(255,223,112,.06)}
+.sim-result strong{display:block;font-family:Orbitron,sans-serif;color:var(--green);margin-bottom:8px}
+.sim-result.loss strong{color:var(--gold)}
+.sim-hidden{display:none!important}
+.sim-hint{font-size:13px!important;color:#91aaa0!important;margin-top:12px}
+@media(max-width:900px){.legacy-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:720px){.sim-form{grid-template-columns:1fr}.sim-field.full{grid-column:auto}.sim-chat{height:260px}.legacy-box,.simulator-box{padding:20px}}
+@media(max-width:430px){.legacy-grid{grid-template-columns:1fr 1fr}.legacy-grid .legacy-field:last-child{grid-column:1/-1}.sim-actions .btn{width:100%}}
+
+
 .points-section {
   background: linear-gradient(135deg, rgba(0,55,45,.3), rgba(0,35,75,.2));
 }
@@ -1562,6 +1606,52 @@ footer strong {
       </p>
     </div>
   </div>
+
+  <div class="rules-explainer reveal">
+    <h3>⚽ ¿CÓMO SE RESUELVE UN 1 VS 1?</h3>
+    <p>Si tenés la pelota, narrás tu movimiento, por ejemplo: <strong>*avanzo*</strong>. Cuando entrás en el duelo, escribís la acción y el coste de la estadística que usás: <strong>*le hago una finta para superarlo* +9 de regate</strong>.</p>
+    <ol>
+      <li>El número que aparece con el signo <strong>+</strong> en tu ficha es el coste de esa estadística. Se utiliza como referencia para la tirada.</li>
+      <li>Se lanza un D20. Si tu resultado supera tu coste, la acción sale bien; si no lo supera, fallás.</li>
+      <li>Si el rival responde con una estadística defensiva, también se compara su tirada y su coste. En el duelo, gana quien consiga el mejor resultado según ambos costes.</li>
+      <li>Si atacante y defensor tienen el mismo coste y el defensor consigue igualar la acción, se sanciona falta a favor del atacante, porque el defensor no tenía la posesión.</li>
+      <li>Si el rival te quita la pelota, la jugada termina y el turno pasa al otro equipo. No se realizan acciones simultáneas: primero se resuelve una tirada y después continúa el rol.</li>
+    </ol>
+    <p><strong>Ejemplo:</strong> si tu regate es +9, necesitás sacar más de 9 para superar tu propio coste. Si el defensor tiene +10, su defensa se resuelve con su propio coste y la tirada correspondiente.</p>
+    <p class="sim-hint">La simulación de práctica de abajo aplica esta comparación como una versión guiada para aprender. En un partido real, respetá siempre el criterio final de los administradores del grupo.</p>
+  </div>
+
+  <div class="simulator-box reveal" id="simulacion">
+    <div class="simulator-top">
+      <div>
+        <div class="section-number">ENTRENAMIENTO DE INGRESO // 3 VS 3 + ARQUERO</div>
+        <h3>⚡ SIMULACIÓN CONTRA EL EQUIPO BLUE LOCK</h3>
+      </div>
+      <span class="sim-stage" id="simStage">FASE 1 / 4</span>
+    </div>
+    <p>Roleá tu jugada como si estuvieras en el campo. El bot interpretará al rival y responderá a tus acciones. Tendrás que superar al delantero, al mediocampista, al defensor y, por último, al arquero.</p>
+    <div class="sim-track"><span id="simProgress"></span></div>
+    <div class="sim-chat" id="simChat" aria-live="polite">
+      <div class="sim-message bot">BOT · El equipo rival ya está en la cancha. Cuando estés listo, comenzá la prueba.</div>
+    </div>
+    <div id="simSetup">
+      <div class="sim-form">
+        <div class="sim-field"><label for="simName">NOMBRE DE TU JUGADOR</label><input id="simName" maxlength="30" placeholder="Ej. Leonardo Luna"></div>
+        <div class="sim-field"><label for="simPosition">TU POSICIÓN</label><select id="simPosition"><option>Delantero</option><option>Mediocampista</option><option>Defensor</option><option>Portero</option></select></div>
+      </div>
+      <div class="sim-actions"><button class="btn" id="simStart">COMENZAR PRUEBA ↗</button></div>
+    </div>
+    <div id="simPlay" class="sim-hidden">
+      <div class="sim-form">
+        <div class="sim-field full"><label for="simAction">TU ACCIÓN / ROLEO</label><textarea id="simAction" maxlength="350" placeholder="Ej. *avanzo y hago una finta para superar al rival*"></textarea></div>
+        <div class="sim-field"><label for="simStat">ESTADÍSTICA QUE UTILIZÁS</label><select id="simStat"><option value="regate">Regate</option><option value="velocidad">Velocidad</option><option value="control">Control</option><option value="vision">Campo de visión</option><option value="tiro">Tiro</option><option value="fisico">Físico</option><option value="defensa">Defensa</option><option value="pase">Pase</option></select></div>
+        <div class="sim-field"><label for="simCost">COSTE DE TU FICHA (EJ. 9 PARA +9)</label><input id="simCost" type="number" min="1" max="20" value="9" inputmode="numeric"></div>
+      </div>
+      <div class="sim-actions"><button class="btn" id="simRoll">LANZAR D20 Y JUGAR 🎲</button></div>
+      <p class="sim-hint">Para esta práctica, la tirada debe superar tu coste. El rival también realizará una tirada de defensa; el margen obtenido decide el duelo.</p>
+    </div>
+    <div id="simEnd" class="sim-hidden"></div>
+  </div>
 </section>
 
 <!-- D20 -->
@@ -1816,6 +1906,20 @@ footer strong {
       <small>INTENSIVO</small>
       <strong id="wallet-intensivo">0</strong>
     </div>
+  </div>
+
+  <div class="legacy-box reveal" id="puntos-iniciales">
+    <h3>◈ ¿YA LLEVABAS TIEMPO ENTRENANDO?</h3>
+    <p>Si te unís al proyecto con entrenamientos anteriores, cargá acá los puntos que ya tenés acumulados. Indicá cuánto tenés en cada categoría; al guardar, esos valores quedarán como tu saldo actual y se conservarán en este navegador.</p>
+    <div class="legacy-grid">
+      <div class="legacy-field"><label for="initial-fuerza">🦾 FUERZA</label><input id="initial-fuerza" type="number" min="0" step="1" placeholder="0"></div>
+      <div class="legacy-field"><label for="initial-velocidad">🦿 VELOCIDAD</label><input id="initial-velocidad" type="number" min="0" step="1" placeholder="0"></div>
+      <div class="legacy-field"><label for="initial-tecnico">🧠 TÉCNICO</label><input id="initial-tecnico" type="number" min="0" step="1" placeholder="0"></div>
+      <div class="legacy-field"><label for="initial-defensivo">👁️ DEFENSIVO</label><input id="initial-defensivo" type="number" min="0" step="1" placeholder="0"></div>
+      <div class="legacy-field"><label for="initial-intensivo">🫀 INTENSIVO</label><input id="initial-intensivo" type="number" min="0" step="1" placeholder="0"></div>
+    </div>
+    <div class="legacy-actions"><button class="btn" id="saveInitialPoints">GUARDAR MIS PUNTOS INICIALES</button><span class="legacy-status" id="initialStatus" aria-live="polite"></span></div>
+    <p class="sim-hint">Importante: esta acción reemplaza los saldos que aparecen arriba por los valores que cargues. No modifica el historial ni suma puntos de forma duplicada.</p>
   </div>
 
   <div class="section-head reveal" id="habilidades">
@@ -2192,6 +2296,8 @@ function renderWallet() {
   Object.keys(trainingData).forEach(key => {
     document.getElementById("wallet-" + key).textContent =
       wallet[key].toLocaleString("es-AR");
+    const initialInput = document.getElementById("initial-" + key);
+    if (initialInput) initialInput.value = wallet[key];
   });
 
   renderHistory();
@@ -2274,6 +2380,148 @@ function escapeHTML(value) {
     "'": "&#039;"
   })[char]);
 }
+
+/* ==========================================
+   CARGA DE PUNTOS DE ENTRENAMIENTOS ANTERIORES
+========================================== */
+const initialCategories = Object.keys(trainingData);
+initialCategories.forEach(key => {
+  const input = document.getElementById("initial-" + key);
+  input.value = wallet[key] || 0;
+});
+
+document.getElementById("saveInitialPoints").addEventListener("click", () => {
+  const nextWallet = {};
+  for (const key of initialCategories) {
+    const raw = document.getElementById("initial-" + key).value;
+    const value = raw === "" ? 0 : Number(raw);
+    if (!Number.isSafeInteger(value) || value < 0) {
+      showToast("INGRESÁ PUNTOS VÁLIDOS (NÚMEROS ENTEROS DESDE 0).");
+      return;
+    }
+    nextWallet[key] = value;
+  }
+  const ok = confirm("Esto reemplazará los saldos actuales por los puntos que acabás de cargar. ¿Continuar?");
+  if (!ok) return;
+  wallet = nextWallet;
+  addHistory("Carga de puntos iniciales", "Se actualizaron los cinco saldos de entrenamiento.");
+  saveAll();
+  renderWallet();
+  document.getElementById("initialStatus").textContent = "✓ PUNTOS GUARDADOS CORRECTAMENTE";
+  showToast("¡SALDOS INICIALES ACTUALIZADOS!");
+});
+
+/* ==========================================
+   SIMULADOR DE INGRESO — BOT LOCAL GUIADO
+========================================== */
+const simPhases = [
+  { name:"DELANTERO RIVAL", role:"Delantero", cost:10, stat:"Defensa", line:"El delantero rival se planta frente a vos y busca anticipar tu avance.", win:"¡Superaste al delantero! El rival quedó atrás." },
+  { name:"MEDIOCAMPISTA RIVAL", role:"Mediocampista", cost:11, stat:"Presión", line:"El mediocampista rival cierra los espacios e intenta interceptar tu movimiento.", win:"¡Dejaste atrás al mediocampista y conservás la posesión!" },
+  { name:"DEFENSOR RIVAL", role:"Defensor", cost:12, stat:"Defensa", line:"El defensor se cruza en tu camino. Es el último obstáculo antes del área.", win:"¡Ganaste el duelo contra el defensor! Tenés el camino al arco." },
+  { name:"ARQUERO RIVAL", role:"GK", cost:13, stat:"Atajada", line:"El arquero sale a achicar. Es tu última oportunidad: definí la jugada.", win:"¡GOOOL! Superaste al arquero y completaste la prueba." }
+];
+let simIndex = 0;
+let simPlayerName = "Jugador";
+let simActive = false;
+let simBusy = false;
+const simChat = document.getElementById("simChat");
+function simMessage(text, who="bot") {
+  const node = document.createElement("div");
+  node.className = "sim-message " + who;
+  node.textContent = (who === "bot" ? "BOT · " : who === "player" ? simPlayerName.toUpperCase() + " · " : "SISTEMA · ") + text;
+  simChat.appendChild(node);
+  simChat.scrollTop = simChat.scrollHeight;
+}
+function simUpdateProgress() {
+  document.getElementById("simStage").textContent = `FASE ${Math.min(simIndex+1,4)} / 4`;
+  document.getElementById("simProgress").style.width = (simIndex/4*100) + "%";
+}
+function simStart() {
+  simPlayerName = document.getElementById("simName").value.trim() || "Jugador";
+  simIndex = 0; simActive = true; simBusy = false;
+  simChat.innerHTML = "";
+  document.getElementById("simSetup").classList.add("sim-hidden");
+  document.getElementById("simEnd").classList.add("sim-hidden");
+  document.getElementById("simPlay").classList.remove("sim-hidden");
+  simUpdateProgress();
+  simMessage(`${simPlayerName}, tu equipo está listo para el 3 vs 3. En esta prueba vas a avanzar con la pelota frente a cuatro rivales: delantero, mediocampista, defensor y arquero. Roleá tu acción y elegí la estadística de tu ficha.`,"bot");
+  simMessage(simPhases[0].line,"bot");
+}
+function simFinish(won) {
+  simActive = false;
+  document.getElementById("simPlay").classList.add("sim-hidden");
+  const end = document.getElementById("simEnd");
+  end.className = "sim-result" + (won ? "" : " loss");
+  end.innerHTML = won
+    ? '<strong>🏆 ¡FELICIDADES, YA ESTÁS PREPARADO PARA EL GRUPO!</strong>Superaste a los cuatro rivales y completaste la prueba de ingreso. ¡Tu ego está listo para entrar al campo!'
+    : '<strong>⚽ SUERTE PARA LA PRÓXIMA</strong>Te quitaron la pelota. Tenés mucho para demostrar, pero cada intento es una oportunidad para mejorar. ¿Volver a intentar?';
+  if (!won) {
+    const actions = document.createElement("div"); actions.className = "sim-actions";
+    const yes = document.createElement("button"); yes.className = "btn"; yes.textContent = "SÍ, VOLVER A INTENTAR"; yes.addEventListener("click", simRestart);
+    const no = document.createElement("button"); no.className = "btn secondary"; no.textContent = "NO, SALIR"; no.addEventListener("click", () => { end.classList.add("sim-hidden"); document.getElementById("simSetup").classList.remove("sim-hidden"); simChat.innerHTML = '<div class="sim-message bot">BOT · Cuando quieras volver al campo, iniciá una nueva prueba.</div>'; document.getElementById("simStage").textContent="FASE 1 / 4"; document.getElementById("simProgress").style.width="0%"; });
+    actions.append(yes,no); end.appendChild(actions);
+  } else {
+    const again = document.createElement("button"); again.className="btn"; again.style.marginTop="14px"; again.textContent="VOLVER A ENTRENAR"; again.addEventListener("click",simRestart); end.appendChild(again);
+  }
+  end.classList.remove("sim-hidden");
+}
+function simRestart() {
+  document.getElementById("simEnd").classList.add("sim-hidden");
+  document.getElementById("simPlay").classList.remove("sim-hidden");
+  simChat.innerHTML=""; simIndex=0; simActive=true; simBusy=false; simUpdateProgress();
+  simMessage("¡Volvemos a empezar! La pelota está en tus pies. Demostrá lo que aprendiste.");
+  simMessage(simPhases[0].line);
+}
+function simPlayTurn() {
+  if (!simActive || simBusy) return;
+  const action = document.getElementById("simAction").value.trim();
+  const cost = Number(document.getElementById("simCost").value);
+  const statSelect = document.getElementById("simStat");
+  const stat = statSelect.options[statSelect.selectedIndex].text;
+  if (!action) { showToast("PRIMERO ESCRIBÍ TU ACCIÓN DE ROLEO."); return; }
+  if (!Number.isInteger(cost) || cost < 1 || cost > 20) { showToast("EL COSTE DEBE SER UN NÚMERO ENTRE 1 Y 20."); return; }
+  simBusy=true;
+  document.getElementById("simRoll").disabled=true;
+  const phase=simPhases[simIndex];
+  simMessage(action + ` (${stat} +${cost})`,"player");
+  const playerRoll=Math.floor(Math.random()*20)+1;
+  const rivalRoll=Math.floor(Math.random()*20)+1;
+  const playerMargin=playerRoll-cost;
+  const rivalMargin=rivalRoll-phase.cost;
+  simMessage(`🎲 Tu D20: ${playerRoll} · Coste de tu ${stat}: +${cost}. ${playerRoll>cost?"Superaste tu coste.":"No superaste tu coste."}`,"system");
+  simMessage(`${phase.role} rival (${phase.stat} +${phase.cost}) lanza el D20: ${rivalRoll}.`,"bot");
+  setTimeout(()=>{
+    // Para superar el duelo, el jugador debe superar su propio coste y lograr un margen mayor que el rival.
+    // En empate de márgenes se interpreta falta a favor del atacante.
+    const playerPass=playerRoll>cost;
+    const rivalPass=rivalRoll>phase.cost;
+    let won=false, foul=false;
+    if (playerPass && !rivalPass) won=true;
+    else if (playerPass && rivalPass && playerMargin>rivalMargin) won=true;
+    else if (playerPass && rivalPass && playerMargin===rivalMargin) foul=true;
+    if (won || foul) {
+      simMessage(foul ? "¡El defensor llegó a igualar tu acción! Se cobra falta a tu favor porque vos tenías la posesión." : phase.win,"bot");
+      simIndex++;
+      document.getElementById("simAction").value="";
+      simUpdateProgress();
+      if (simIndex>=simPhases.length) {
+        document.getElementById("simProgress").style.width="100%";
+        simMessage("El equipo celebra la jugada. Completaste el recorrido de prueba.","system");
+        simFinish(true);
+      } else {
+        simMessage(simPhases[simIndex].line,"bot");
+      }
+    } else {
+      simMessage("¡Te quitaron la pelota! El rival leyó tu movimiento y recuperó la posesión.","bot");
+      simFinish(false);
+    }
+    simBusy=false;
+    const rollButton=document.getElementById("simRoll");
+    if (rollButton) rollButton.disabled=false;
+  },650);
+}
+document.getElementById("simStart").addEventListener("click",simStart);
+document.getElementById("simRoll").addEventListener("click",simPlayTurn);
 
 renderWallet();
 
